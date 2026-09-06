@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown 格式转换器</title>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --bg-color: #f3f4f6;
+            --border-color: #d1d5db;
+            --text-color: #1f2937;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 22px;
+            margin-top: 0;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .textarea-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        label {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            box-sizing: border-box;
+            background-color: #fff;
+            white-space: pre;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #2563eb;
+        }
+        .note {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Markdown 语法转换工具</h1>
+        <div class="grid">
+            <!-- 输入区 -->
+            <div class="textarea-wrapper">
+                <div class="header-row">
+                    <label for="input">输入 (上方输入框)：</label>
+                </div>
+                <textarea id="input" placeholder="请输入带有 ::: details 标题 的 Markdown 内容..."></textarea>
+            </div>
+            
+            <!-- 输出区 -->
+            <div class="textarea-wrapper">
+                <div class="header-row">
+                    <label for="output">输出 (下方输出框)：</label>
+                    <button onclick="copyText()">复制结果</button>
+                </div>
+                <textarea id="output" readonly placeholder="转换后的结果会自动显示在这里..."></textarea>
+                <div class="note">
+                    <strong>💡 提示：</strong> 目前的代码严格按照你给出的示例（内容在 <code>:::</code> 的外部）进行替换。如果是笔误、想把内容包在里面，可以修改 JS 里的返回值格式。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const inputEl = document.getElementById('input');
+        const outputEl = document.getElementById('output');
+
+        function convertText() {
+            const text = inputEl.value;
+            
+            // 正则表达式匹配逻辑：
+            // ^:::\s*details\s+(.*?) 匹配 "::: details 标题"
+            // \n([\s\S]*?) 匹配中间的 "内容" (包含换行)
+            // ^::: 匹配结束标签
+            const regex = /^:::\s*details\s+(.*?)\s*\n([\s\S]*?)^:::/gm;
+
+            const result = text.replace(regex, (match, title, content) => {
+                // 去除内容首尾多余的换行符
+                const cleanContent = content.trim();
+                
+                return `:::info[${title}]\n${cleanContent}\n:::`;
+            });
+
+            outputEl.value = result;
+        }
+
+        // 监听上方的输入事件，实现内容变动实时转换
+        inputEl.addEventListener('input', convertText);
+
+        // 复制按钮功能
+        function copyText() {
+            if (!outputEl.value) return;
+            
+            outputEl.select();
+            outputEl.setSelectionRange(0, 99999); // 适配手机设备
+            
+            navigator.clipboard.writeText(outputEl.value).then(() => {
+                alert('✨ 复制成功！');
+            }).catch(err => {
+                alert('复制失败，请手动选择复制。');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>LaTeX 编号重排工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            resize: vertical;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background-color: #3182ce;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2b6cb0;
+        }
+        .btn-secondary {
+            background-color: #edf2f7;
+            color: #4a5568;
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+        .status {
+            font-size: 14px;
+            color: #38a169;
+            text-align: center;
+            margin-top: 5px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>LaTeX 编号重排工具</h2>
+        <p class="description">
+            <strong>规则：</strong>该工具会对文本中的 <code>$\text{P...}$</code> 格式进行重排。只有当它出现在<strong>行首</strong>（允许有空格或制表符缩进）时才会触发转换，位于行中的公式将保持原样。
+        </p>
+
+        <label for="inputText">输入（原文本）：</label>
+        <textarea id="inputText" placeholder="请在此处输入或粘贴文本...&#10;示例：&#10;$\text{P3}$&#10;$\text{P3.1}$&#10;  $\text{P?}$&#10;  $\text{P?.1}$&#10;行中的 $\text{P5}$ 不会变动。"></textarea>
+
+        <div class="btn-group">
+            <button class="btn-primary" onclick="processText()">开始转换</button>
+            <button class="btn-secondary" onclick="copyResult()">复制输出结果</button>
+        </div>
+
+        <label for="outputText">输出（转换后结果）：</label>
+        <textarea id="outputText" readonly placeholder="转换后的结果将在此处显示..."></textarea>
+        
+        <div id="statusMessage" class="status"></div>
+    </div>
+
+    <script>
+        function processText() {
+            const input = document.getElementById('inputText').value;
+            
+            // 正则表达式解释：
+            // ^([ \t]*) 匹配行首以及可选的空格/制表符（用于保留格式缩进）
+            // (\$\s*\\text\s*\{\s*P([0-9\?]+)(?:\.([0-9]+))?\s*\}\s*\$) 匹配 LaTeX 格式及捕获分组
+            // m 标志开启多行匹配，允许 ^ 匹配每一行的行首
+            const regex = /^([ \t]*)(\$\s*\\text\s*\{\s*P([0-9\?]+)(?:\.([0-9]+))?\s*\}\s*\$)/gm;
+            
+            let major_counter = 0;
+            
+            const output = input.replace(regex, (match, spaces, latex, major, minor) => {
+                if (!minor) {
+                    // 没有小数点，说明是新的主编号
+                    major_counter++;
+                    return `${spaces}$\\text{P${major_counter}}$`;
+                } else {
+                    // 存在小数点，说明是当前主编号的子编号
+                    if (major_counter === 0) {
+                        major_counter = 1; // 防呆设计，若最开始就是子编号则默认为 1
+                    }
+                    return `${spaces}$\\text{P${major_counter}.${minor}}$`;
+                }
+            });
+            
+            document.getElementById('outputText').value = output;
+            showStatus('转换成功！');
+        }
+
+        function copyResult() {
+            const outputText = document.getElementById('outputText');
+            if (!outputText.value) {
+                showStatus('没有可复制的内容。', '#e53e3e');
+                return;
+            }
+            
+            outputText.select();
+            outputText.setSelectionRange(0, 99999); // 针对移动设备
+            
+            navigator.clipboard.writeText(outputText.value)
+                .then(() => {
+                    showStatus('已成功复制到剪贴板！');
+                })
+                .catch(err => {
+                    showStatus('复制失败，请手动选择复制。', '#e53e3e');
+                });
+        }
+
+        function showStatus(msg, color = '#38a169') {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.innerText = msg;
+            statusDiv.style.color = color;
+            setTimeout(() => {
+                statusDiv.innerText = '';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
