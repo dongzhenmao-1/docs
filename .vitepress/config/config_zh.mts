@@ -45,7 +45,13 @@ const math_sidebar = [
   {
     text: '解析几何',
     items: [
-      { text: 'index', link: '/zh/analytic_geometry/index' },
+      { 
+        text: '课本', 
+        items: [
+          { text: "直线", link : '/zh/math/analytic_geometry/lines' }
+        ],
+        link: '/zh/math/analytic_geometry/index' 
+      },
     ]
   },
   {
