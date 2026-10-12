@@ -48,7 +48,8 @@ const math_sidebar = [
       { 
         text: '课本', 
         items: [
-          { text: "直线", link : '/zh/math/analytic_geometry/lines' }
+          { text: "直线", link : '/zh/math/analytic_geometry/lines' },
+          { text: "圆", link : '/zh/math/analytic_geometry/circles' }
         ],
         link: '/zh/math/analytic_geometry/index' 
       },
@@ -59,6 +60,14 @@ const math_sidebar = [
     items: [
       { text: 'index', link: '/zh/probability_and_statistics/index' },
     ]
+  },
+  {
+    text: 'blog',
+    items: [
+      { text: "1", link : '/zh/math/blog/1' },
+      { text: "数列1.md", link : '/zh/math/blog/数列1.md' },
+    ],
+    link: '/zh/math/blog/index' 
   }
 ]
 
@@ -69,6 +78,12 @@ const physics_sidebar = [
       { text: '力学', link: '/zh/phytics/mechanics/index' },
     ]
   },        
+  {
+    text: 'blog',
+    items: [
+      { text: '平行板电容器', link: '/zh/phytics/blog/1.md' },
+    ]
+  }, 
   {
     text: 'electromagnetism',
     items: [
@@ -95,6 +110,16 @@ const physics_sidebar = [
   }
 ]
 
+const oi_sidebar = [
+  {
+    text: 'blog',
+    items: [
+      { text: '子集反演', link: '/zh/oi/blog/subset_inversion' },
+    ],
+    link: '/zh/oi/blog/index'
+  },        
+]
+
 export const config_zh = {
   title: "dzm 的小窝",
   description: "miao",
@@ -103,11 +128,13 @@ export const config_zh = {
       { text: '主页', link: '/zh/' },
       { text: '数学', link: '/zh/math/index' },
       { text: '物理', link: '/zh/physics/index' },
+      { text: '信息', link: '/zh/oi/index' },
     ],
 
     sidebar: {
       '/zh/math/' : math_sidebar,
       '/zh/phytics/' : physics_sidebar,
+      '/zh/oi/' : oi_sidebar,
     },
 
     socialLinks: [
