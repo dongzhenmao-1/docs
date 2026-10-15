@@ -75,39 +75,40 @@ const physics_sidebar = [
   {
     text: '力学',
     items: [
-      { text: '力学', link: '/zh/phytics/mechanics/index' },
+      { text: '力学', link: '/zh/physics/mechanics/index' },
     ]
   },        
   {
     text: 'blog',
     items: [
-      { text: '平行板电容器', link: '/zh/phytics/blog/1.md' },
-    ]
+      { text: '平行板电容器', link: '/zh/physics/blog/1' },
+    ],
+    link: '/zh/physics/blog/index'
   }, 
   {
     text: 'electromagnetism',
     items: [
-      { text: 'electromagnetism', link: '/zh/phytics/index' },
+      { text: 'electromagnetism', link: '/zh/physics/index' },
     ]
   },        
   {
     text: 'thermal physics',
     items: [
-      { text: 'electromagnetism', link: '/zh/phytics/index' },
+      { text: 'electromagnetism', link: '/zh/physics/index' },
     ]
   },        
   {
     text: 'optics',
     items: [
-      { text: 'electromagnetism', link: '/zh/phytics/index' },
+      { text: 'electromagnetism', link: '/zh/physics/index' },
     ]
   },        
   {
     text: 'atomic physics',
     items: [
-      { text: 'electromagnetism', link: '/zh/phytics/index' },
+      { text: 'electromagnetism', link: '/zh/physics/index' },
     ]
-  }
+  },
 ]
 
 const oi_sidebar = [
@@ -133,7 +134,7 @@ export const config_zh = {
 
     sidebar: {
       '/zh/math/' : math_sidebar,
-      '/zh/phytics/' : physics_sidebar,
+      '/zh/physics/' : physics_sidebar,
       '/zh/oi/' : oi_sidebar,
     },
 
