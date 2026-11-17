@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <!-- 坐标轴箭头 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- 白色背景卡片（适配深浅色模式） -->
+  <rect x="0" y="0" width="640" height="420" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <!-- 辅助网格线 -->
+  <g stroke="#f3f4f6" stroke-width="1">
+    <!-- 水平网格: -lg c = 1..6 -->
+    <line x1="55" y1="318" x2="565" y2="318"/>
+    <line x1="55" y1="266" x2="565" y2="266"/>
+    <line x1="55" y1="214" x2="565" y2="214"/>
+    <line x1="55" y1="162" x2="565" y2="162"/>
+    <line x1="55" y1="110" x2="565" y2="110"/>
+    <line x1="55" y1="58"  x2="565" y2="58"/>
+    <!-- 垂直网格: pH = 6..11 -->
+    <line x1="80"  y1="40" x2="80"  y2="370"/>
+    <line x1="170" y1="40" x2="170" y2="370"/>
+    <line x1="260" y1="40" x2="260" y2="370"/>
+    <line x1="350" y1="40" x2="350" y2="370"/>
+    <line x1="440" y1="40" x2="440" y2="370"/>
+    <line x1="530" y1="40" x2="530" y2="370"/>
+  </g>
+  <!-- 坐标轴 -->
+  <g stroke="#1f2937" stroke-width="1.6" fill="none">
+    <!-- Y轴 -->
+    <line x1="55" y1="370" x2="55" y2="34" marker-end="url(#arrow)"/>
+    <!-- X轴 -->
+    <line x1="55" y1="370" x2="578" y2="370" marker-end="url(#arrow)"/>
+  </g>
+  <!-- X轴截断符号 (//) -->
+  <rect x="63" y="365" width="9" height="10" fill="#ffffff"/>
+  <g stroke="#1f2937" stroke-width="1.4">
+    <line x1="63" y1="375" x2="67" y2="365"/>
+    <line x1="68" y1="375" x2="72" y2="365"/>
+  </g>
+  <!-- 坐标轴刻度与标签 -->
+  <g fill="#374151" font-size="13">
+    <!-- Y轴刻度 (0..6) -->
+    <text x="45" y="375" text-anchor="end">0</text>
+    <text x="45" y="323" text-anchor="end">1</text>
+    <text x="45" y="271" text-anchor="end">2</text>
+    <text x="45" y="219" text-anchor="end">3</text>
+    <text x="45" y="167" text-anchor="end">4</text>
+    <text x="45" y="115" text-anchor="end">5</text>
+    <text x="45" y="63"  text-anchor="end">6</text>
+    <!-- Y轴小刻度线 -->
+    <g stroke="#1f2937" stroke-width="1.2">
+      <line x1="55" y1="318" x2="60" y2="318"/>
+      <line x1="55" y1="266" x2="60" y2="266"/>
+      <line x1="55" y1="214" x2="60" y2="214"/>
+      <line x1="55" y1="162" x2="60" y2="162"/>
+      <line x1="55" y1="110" x2="60" y2="110"/>
+      <line x1="55" y1="58"  x2="60" y2="58"/>
+    </g>
+    <!-- X轴刻度 (6..11) -->
+    <text x="80"  y="391" text-anchor="middle">6</text>
+    <text x="170" y="391" text-anchor="middle">7</text>
+    <text x="260" y="391" text-anchor="middle">8</text>
+    <text x="350" y="391" text-anchor="middle">9</text>
+    <text x="440" y="391" text-anchor="middle">10</text>
+    <text x="530" y="391" text-anchor="middle">11</text>
+    <!-- X轴小刻度线 -->
+    <g stroke="#1f2937" stroke-width="1.2">
+      <line x1="80"  y1="370" x2="80"  y2="365"/>
+      <line x1="170" y1="370" x2="170" y2="365"/>
+      <line x1="260" y1="370" x2="260" y2="365"/>
+      <line x1="350" y1="370" x2="350" y2="365"/>
+      <line x1="440" y1="370" x2="440" y2="365"/>
+      <line x1="530" y1="370" x2="530" y2="365"/>
+    </g>
+    <!-- 坐标轴名称 -->
+    <text x="55" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">−lg c</text>
+    <text x="588" y="375" text-anchor="start" font-size="14" font-weight="600" fill="#111827">pH</text>
+  </g>
+  <!-- 关键点参考虚线 -->
+  <g stroke="#9ca3af" stroke-width="1" stroke-dasharray="4,3">
+    <!-- a(6.4, 5.0) -->
+    <line x1="55" y1="110" x2="116" y2="110"/>
+    <line x1="116" y1="110" x2="116" y2="370"/>
+    <!-- b(8.0, 2.7) -->
+    <line x1="260" y1="229.6" x2="260" y2="370"/>
+    <!-- d(9.0, 3.7) -->
+    <line x1="350" y1="177.6" x2="350" y2="370"/>
+  </g>
+  <!-- 四条精确平衡直线 -->
+  <!-- L1: y = 11.4 - pH (斜率 -1) -->
+  <line x1="80" y1="89.2" x2="530" y2="349.2" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- L2: y = 21.7 - 2*pH (斜率 -2) -->
+  <line x1="246.5" y1="58" x2="507.5" y2="359.6" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- L3: y = 2*pH - 13.3 (斜率 +2) -->
+  <line x1="147.5" y1="359.6" x2="408.5" y2="58" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- L4: y = pH - 5.3 (斜率 +1) -->
+  <line x1="80" y1="333.6" x2="530" y2="73.6" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- 曲线标号 -->
+  <g font-size="14" font-weight="700">
+    <text x="84" y="79" fill="#2563eb">L<tspan dy="3" font-size="10">1</tspan></text>
+    <text x="223" y="55" fill="#dc2626">L<tspan dy="3" font-size="10">2</tspan></text>
+    <text x="414" y="55" fill="#059669">L<tspan dy="3" font-size="10">3</tspan></text>
+    <text x="537" y="76" fill="#d97706">L<tspan dy="3" font-size="10">4</tspan></text>
+  </g>
+  <!-- 关键交点与标定点 -->
+  <g fill="#111827" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="116"   cy="110"   r="4"/> <!-- a(6.4, 5.0) -->
+    <circle cx="260"   cy="229.6" r="4"/> <!-- b(8.0, 2.7) -->
+    <circle cx="327.5" cy="151.6" r="4"/> <!-- c(8.75, 4.2) -->
+    <circle cx="350"   cy="177.6" r="4"/> <!-- d(9.0, 3.7) -->
+    <circle cx="467"   cy="312.8" r="4"/> <!-- e(10.3, 1.1) -->
+  </g>
+  <!-- 关键点坐标标注 -->
+  <g fill="#111827" font-size="12" font-weight="500">
+    <text x="123"   y="102"   text-anchor="start">a(6.4, 5.0)</text>
+    <text x="270"   y="247"   text-anchor="start">b(8.0, 2.7)</text>
+    <text x="327.5" y="132"   text-anchor="middle">c(8.75, 4.2)</text>
+    <text x="362"   y="182"   text-anchor="start">d(9.0, 3.7)</text>
+    <text x="477"   y="309"   text-anchor="start">e(10.3, 1.1)</text>
+  </g>
+</svg>
