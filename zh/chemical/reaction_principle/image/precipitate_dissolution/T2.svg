@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" width="640" height="410">
   <rect x="1" y="1" width="638" height="408" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="600" font-family="sans-serif" fill="#1e293b">25℃ 时两饱和溶液中 pM 随溶液 pH 的变化关系</text>
+  <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="600" font-family="sans-serif" fill="#1e293b">Variation of pM with solution pH in two saturated solutions at 25°C</text>
   <g stroke="#f1f5f9" stroke-width="1">
    <line x1="80" y1="265" x2="555" y2="265"/>
    <line x1="80" y1="325" x2="555" y2="325"/>
@@ -44,6 +44,6 @@
   <path d="M 131.2 263.4 L 144.0 253.4 L 163.2 239.6 L 182.4 227.4 L 201.6 216.4 L 223.5 205.0 L 246.4 193.8 L 272.0 182.0 L 297.6 171.0 L 323.2 161.4 L 348.8 154.0 L 374.4 149.4 L 400.0 146.9 L 432.0 145.6 L 464.0 145.2 L 515.2 145.0 L 542.0 145.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="223.5" cy="205.0" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
   <text x="213" y="192" text-anchor="end" font-size="13.5" font-weight="700" font-family="sans-serif" fill="#0f172a">P(<tspan font-style="italic">a</tspan>, 4.0)</text>
-  <text x="502" y="74" text-anchor="middle" font-size="13.5" font-weight="700" font-family="sans-serif" fill="#2563eb">曲线 I</text>
-  <text x="502" y="134" text-anchor="middle" font-size="13.5" font-weight="700" font-family="sans-serif" fill="#dc2626">曲线 II</text>
+  <text x="502" y="74" text-anchor="middle" font-size="13.5" font-weight="700" font-family="sans-serif" fill="#2563eb"> C I</text>
+  <text x="502" y="134" text-anchor="middle" font-size="13.5" font-weight="700" font-family="sans-serif" fill="#dc2626">C II</text>
 </svg>

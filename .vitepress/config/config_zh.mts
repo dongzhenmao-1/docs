@@ -121,6 +121,48 @@ const oi_sidebar = [
   },        
 ]
 
+const chemical_sidebar = [
+  {
+    text: '化学反应原理',
+    items: [
+      { 
+        text: '沉淀溶解平衡', 
+        link: '/zh/chemical/reaction_principle/precipitate_dissolution' 
+      },
+    ],
+    // 如果没有对应的 index.md，可以先注释或删掉下面这行 link
+    link: '/zh/chemical/reaction_principle/index'
+  },
+  // 以下是预留的其他常见模块结构，按需取消注释或修改即可：
+  /*
+  {
+    text: '物质结构与性质',
+    items: [
+      { text: 'index', link: '/zh/chemical/structure/index' },
+    ]
+  },
+  {
+    text: '有机化学',
+    items: [
+      { text: 'index', link: '/zh/chemical/organic/index' },
+    ]
+  },
+  {
+    text: '元素及其化合物',
+    items: [
+      { text: 'index', link: '/zh/chemical/elements/index' },
+    ]
+  },
+  {
+    text: 'blog',
+    items: [
+      { text: '1', link: '/zh/chemical/blog/1' },
+    ],
+    link: '/zh/chemical/blog/index'
+  },
+  */
+]
+
 export const config_zh = {
   title: "dzm 的小窝",
   description: "miao",
@@ -129,12 +171,14 @@ export const config_zh = {
       { text: '主页', link: '/zh/' },
       { text: '数学', link: '/zh/math/index' },
       { text: '物理', link: '/zh/physics/index' },
+      { text: '化学', link: '/zh/chemical/index' },
       { text: '信息', link: '/zh/oi/index' },
     ],
 
     sidebar: {
       '/zh/math/' : math_sidebar,
       '/zh/physics/' : physics_sidebar,
+      '/zh/chemical/' : chemical_sidebar,
       '/zh/oi/' : oi_sidebar,
     },
 
@@ -142,5 +186,4 @@ export const config_zh = {
       { icon: 'github', link: 'https://github.com/vuejs/vitepress' }
     ]
   },
-
 }
