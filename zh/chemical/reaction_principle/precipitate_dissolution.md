@@ -1,9 +1,68 @@
-干嘛。
+沉淀溶解与反应平衡总讲，本文是对一无所有速通来的，想要详细的自己看课本。
 
 
+---
+
+与常识不同的是，沉淀也可以溶解，只是溶解程度的不一样，一般而言对于溶液中的沉淀 $A_aB_b$，我们有，其中 $c$ 是浓度：
+
+$$
+K_{sp} = c^a(\mathrm{A^{b+}}) c^b(\mathrm{B^{a-}})
+$$
+
+对于一些本身就在水中能溶解的物质，即弱电解质 $A_aB_b$，我们有：
+
+$$
+K_a = \dfrac{c^a(\mathrm{A^{b+}}) c^b(\mathrm{B^{a-}})}{\mathrm{c(A_aB_b)}}
+$$
+
+常见的题目中，我们有：
+
+$$
+25^\circ \mathrm{C}: \quad K_{w} = c(\mathrm{H^+}) c(\mathrm{OH^-}) = 10 ^ {-14}
+$$
+
+对于一个反应，我们称其有反应限度。一般而言，在溶液或者气体中的反应 $a\mathrm{A} + b\mathrm{B} \xrightleftharpoons[]{} c\mathrm{C} + d\mathrm{D}$，我们有（生成物比上反应物，忽略固体或纯液体）：
 
 
+$$
+K = \dfrac{c^c(\mathrm{C}) c^d(\mathrm{D})}{c^a(\mathrm{A}) c^b(\mathrm{B})}
+$$
 
+一般而言，上述四个值在温度一定的情况下其是固定的，请注意改变压强不会影响 $K$，非常重要，改变压强只会影响浓度。
+
+上面三条的原理是最后一条，可以用最后一条表示。
+
+---
+
+弱酸弱碱的 $K$ 不是只有一个，以 $\mathrm{H_2CO_3}$ 举例：
+
+$$
+K_{a1} = \dfrac{c(\mathrm{H^{+}}) c(\mathrm{HCO_3^{-}})}{c(\mathrm{H_2CO_3})}
+
+\qquad
+
+K_{a2} = \dfrac{c(\mathrm{H^{+}}) c(\mathrm{CO_3^{2-}})}{c(\mathrm{HCO_3^{-}})}
+$$
+
+$$
+K_a = K_{a1} \times K_{a2}
+$$
+
+这个求出中间产物的数值，我们有规律 $K_{a1} \gg K_{a2}$。
+
+对于弱碱，符号是 $K_b$。
+
+---
+
+比较重要的符号是 $\mathrm{p}$，其代表取负对数： $\mathrm{p}c= -\lg c$，把乘除转成加减挺方便的。
+
+$\mathrm{pH}$ 就是这么定义的，如果想表示一些别的东西的浓度，比方说碳酸根，直接 $\mathrm{pCO_3^{2-}}$ 即可。
+
+用 $\mathrm{p}$ 重写以上的公式直接把乘换成加，除换成减就可以了，符号抵消了。
+
+---
+
+好了这就是沉淀溶解和化学平衡的所有内容了。直接开始练习就好了，没有难度梯度，难度比较难，做着做着就会了，想速通做难题这是最简单的办法了，不会的跟着答案做一两题也完全 OK。
 
 ---
 
@@ -50,9 +109,10 @@ $$
 $$
 \begin{aligned}
 
-\mathrm{pCa^{2+}} &= \mathrm{pK_{sp}(CaCO_3)} - \mathrm{pCO_3^{2-}} = C_0 + 2\mathrm{pH}  \\
+\mathrm{ pCa^{2+}} &= \mathrm{pK_{sp}(CaCO_3)} - \mathrm{pCO_3^{2-}} = C_0 + 2\mathrm{pH}  \\
 
 \mathrm{pAg^{+}} &= \frac{1}{2}(\mathrm{pK_{sp}(Ag_2CO_3)} - \mathrm{pCO_3^{2-}}) = C_1 + \mathrm{pH}  
+
 
 \end{aligned}
 
@@ -111,5 +171,36 @@ $\mathrm{pH}^{+},\ \mathrm{pOH}^{-}$ 可以通过 $\mathrm{pH}$ 求出，前面�
 
 
 
+
+---
+
+
+$$
+\large\text{T2}
+$$
+
+$25^\circ\text{C}$ 时，草酸（$\text{H}_2\text{C}_2\text{O}_4$）的电离常数为 $K_{a1}=10^{-1.2}$，$K_{a2}=10^{-4.2}$。在分别含有足量 $\text{SrC}_2\text{O}_4$ 固体和 $\text{Ag}_2\text{C}_2\text{O}_4$ 固体的两个饱和溶液中，控制体系中草酸根相关微粒的总浓度始终满足：$c(\text{H}_2\text{C}_2\text{O}_4) + c(\text{HC}_2\text{O}_4^-) + c(\text{C}_2\text{O}_4^{2-}) = 0.1\text{ mol}\cdot\text{L}^{-1}$。
+
+通过滴加浓盐酸或 $\text{NaOH}$ 固体调节溶液的 $\text{pH}$（忽略溶液体积变化及副反应），测得两溶液中金属阳离子浓度的负对数 $\text{pM}$ 与溶液 $\text{pH}$ 的关系如下图所示。
+
+![](image/precipitate_dissolution/T2.svg)
+
+
+下列说法错误的是：
+
+$\text{A}.$ 曲线 I 表示 $\text{pSr}$ 与 $\text{pH}$ 的关系，且该温度下 $K_{sp}(\text{Ag}_2\text{C}_2\text{O}_4) = 10^{-11.0}$
+
+$\text{B}.$ 当 $\text{pH} = 4.2$ 时，曲线 I 与曲线 II 的纵坐标之差 $\Delta\text{pM} = 0.85$
+
+$\text{C}.$ 在交点 $\text{P}$ 对应的溶液中：$c(\text{C}_2\text{O}_4^{2-}) = 10^{-3.0}\text{ mol}\cdot\text{L}^{-1}$，且微粒浓度满足 $c(\text{H}_2\text{C}_2\text{O}_4) > c(\text{HC}_2\text{O}_4^-) > c(\text{Sr}^{2+})$
+
+$\text{D}.$ 向 $\text{SrC}_2\text{O}_4$ 悬浊液中加入 $\text{AgNO}_3$ 溶液发生反应：$\text{SrC}_2\text{O}_4(\text{s}) + 2\text{Ag}^+(\text{aq}) \xrightleftharpoons[]{} \text{Ag}_2\text{C}_2\text{O}_4(\text{s}) + \text{Sr}^{2+}(\text{aq})$，该反应的平衡常数 $K = 10^4$
+
+
+::: details 解法
+
+
+
+:::
 
 ---
