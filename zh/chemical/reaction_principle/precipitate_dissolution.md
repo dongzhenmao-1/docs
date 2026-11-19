@@ -366,6 +366,8 @@ $$
 
 离子生成物减去反应物 $\mathrm{pK} = 7 - 11 = -4$。
 
+这个看不懂的看 $T3$ 的 $A$ 选项讲解。
+
 :::
 
 
@@ -420,7 +422,7 @@ $25 ^\circ\text{C}$ 时，某工业废水中含有 $\text{Fe}^{2+}$、$\text{Mn}
 
 下列说法错误的是：
 
-$\text{A}.$ 反应 $\text{MnS(s)} + 2\text{H}^+\text{(aq)} \rightleftharpoons \text{Mn}^{2+}\text{(aq)} + \text{H}_2\text{S(aq)}$ 的平衡常数 $K = 1.0 \times 10^6$
+$\text{A}.$ 反应 $\text{MnS(s)} + 2\text{H}^+\text{(aq)} \xrightleftharpoons[]{} \text{Mn}^{2+}\text{(aq)} + \text{H}_2\text{S(aq)}$ 的平衡常数 $K = 1.0 \times 10^6$
 
 $\text{B}.$ 在 $\text{FeS}$ 与 $\text{Tl}_2\text{S}$ 沉淀共存的饱和 $\text{H}_2\text{S}$ 溶液中，改变溶液 $\text{pH}$，$\dfrac{c(\text{Fe}^{2+})}{c^2(\text{Tl}^+)}$ 始终为 $1.0 \times 10^3$
 
@@ -428,11 +430,79 @@ $\text{C}.$ 若废水中 $c(\text{Fe}^{2+}) = c(\text{Mn}^{2+}) = 0.1\text{ mol}
 
 $\text{D}.$ 向等浓度的 $\text{Tl}^+$ 和 $\text{Fe}^{2+}$ 混合溶液中持续通入 $\text{H}_2\text{S}$ 至饱和并缓慢增大 $\text{pH}$，若起始浓度均为 $0.1\text{ mol}\cdot\text{L}^{-1}$，则 $\text{Tl}_2\text{S}$ 先沉淀；若起始浓度均为 $1.0 \times 10^{-4}\text{ mol}\cdot\text{L}^{-1}$，则 $\text{FeS}$ 先沉淀
 
+:::: details 解法
+
+答案选 $\mathrm{C}$。
+
+::: details 分析
+
+做了两道题了你该自己分析了。一般来说是先看选项再来。
+
+:::
+
+
+::: details A
+
+这个是复分解反应，大概就是拆成两个反应的复合。
+
+$$
+\mathrm{MnS} \xrightleftharpoons[]{} \mathrm{Mn}^{2+} + \mathrm{S}^{2-} \qquad 2\mathrm{H}^{+} + \mathrm{S}^{2-} \xrightleftharpoons[]{} \mathrm{H}_2\mathrm{S}
+$$
+
+后面一个的 $\mathrm{p}K = -20$，我们来看前面一个的。
+
+$T1$ 只有对于斜率的分析，现在我们重新来一遍，分析得更细致一些，现在我们分析的是 $\mathrm{Fe}^{2+}$ 和 $\mathrm{Mn}^{2+}$ 这两条直线的关系：
+
+$$
+\mathrm{pM} + \mathrm{p}\mathrm{S}^{2-} = K_{\mathrm{sp}}(\mathrm{MS}) 
+
+\qquad 
+
+2\mathrm{pH} + \mathrm{p}\mathrm{S}^{2-} - \mathrm{pH}_2\mathrm{S} = \mathrm{p}K_{a1} + \mathrm{p}K_{a2}
+$$
+
+化简：
+
+$$
+\mathrm{pM} = 2\mathrm{pH} - \mathrm{p}K_{a1} - \mathrm{p}K_{a1} + K_{\mathrm{sp}}(\mathrm{MS}) - \mathrm{pH}_2\mathrm{S}
+$$
+
+也就是说，$K_{\mathrm{sp}}$ 越大，其所属直线就越往上。
+
+这也可以从之前我们提到的来理解，直线下方代表饱和，直线上方代表不饱和，越难溶解的电解质越容易饱和，所以说上方的直线是更难溶的电解质。
+
+这里 $L_2:\mathrm{FeS},\ L_3:\mathrm{MnS}$。
+
+所以 $\mathrm{p}K_{\mathrm{sp}}(\mathrm{MnS}) = 14,\ \mathrm{p}K_{\mathrm{sp}}(\mathrm{FeS}) = 16$，$\mathrm{p}K = 14 + (-20) = -6$。
+
+:::
+
+
+::: details B
+
+也就是问这个是否成立：$\mathrm{p}\mathrm{Fe}^{2+} - 2\mathrm{p}\mathrm{Tl}^+ \equiv -3$。
+
+那个正比例函数就是 $\mathrm{p}\mathrm{Tl} = \mathrm{pH}$，以及我们知道的 $\mathrm{p}\mathrm{Fe}^{2+} = 2\mathrm{pH} - 3$，所以确实成立。
+
+:::
+
+
+::: details C
+
+没什么好说的了，$\mathrm{Mn}^{2+}$ 在 $\mathrm{pH} \ge 4$ 时就会沉淀，所以是错的。
+
+:::
+
+
+::: details D
+
+没什么好说的，这个选项是对的，这种类型的题目见过挺多遍啦，只要记住从上到下穿过直线代表沉淀即可。
+
+:::
 
 
 
-
-
+::::
 
 
 
@@ -480,3 +550,66 @@ $\text{C}.$ 当 $\text{pH} = 1.2$ 时（即对应图中 $A$ 点横坐标），�
 $\text{D}.$ 若初始溶液由 $\text{MCl}_2$ 与 $\text{H}_2\text{C}_2\text{O}_4$ 混合配制，滴加 $\text{NaOH}$ 至 $B$ 点（$\text{pH}=4.2$）时，溶液中存在：$c(\text{Na}^+) + 2c(\text{M}^{2+}) < c(\text{Cl}^-) + 0.15\text{ mol}\cdot\text{L}^{-1}$
 
 
+:::: details 解法
+
+答案选 $\mathrm{C}$。
+
+::: details 分析
+
+题目说可能会生成 $\mathrm{Mn(OH)_2}$ 沉淀，再看到 $\text{IV}$ 那条绝望的曲线，感觉 $C$ 点以后就开始沉淀了 $\mathrm{Mn(OH)_2}$，所以相关的值可以看那段直线。
+
+根据之前题目分析的，$\text{III}$ 是 $\mathrm{C_2O_4^{2-}}$，$\text{I}$ 是 $\mathrm{H_2C_2O_4}$，$\text{II}$ 是 $\mathrm{H C_2O_4^-}$。
+
+带入 $A$ 和 $B$ 可以得到 $\mathrm{pK_{a1} = 1.2}$ 与 $\mathrm{pK_{a2} = 4.2}$。
+
+
+:::
+
+::: details A
+
+对的，见分析。
+
+:::
+
+::: details B
+
+老生常谈了，高 $\mathrm{pH}$ 下 $\mathrm{C_2O_4^{2-}}$ 占主导，代入 $C$ 点得到：
+
+$$
+\mathrm{pK_{sp}(MC_2O_4)} = 1 + 7.6 = 8.6
+$$
+
+根据分析，代入那段直线：
+
+$$
+\mathrm{pK_{sp}(M(OH)_2)} = (14 - 11) \times 2 + 10.6 = 16.6
+$$
+
+$$
+pK = 8.6 - 16.6 = -8
+$$
+
+:::
+
+::: details C
+
+这个标出来了，$\dfrac{8.6}{2} = 4.3$。
+
+:::
+
+::: details D
+
+跟之前题目一样的电荷守恒，不再赘述了。
+
+:::
+
+::: details 重分析
+
+二元弱酸总量一定时酸氢根先增后减。
+
+转折点代表有新的东西开始沉淀了。
+
+:::
+
+
+::::
